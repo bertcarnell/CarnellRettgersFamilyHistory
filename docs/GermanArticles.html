@@ -1,104 +1,470 @@
-<!-- Copyright 2018 Robert Carnell -->
-
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta name="description" content="Carnell-Rettgers Genealogy">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex"> <!-- Prevent page from being indexed -->
-    <meta name="copyright" content="2018 Robert Carnell">
-    <script>
-      function loadXMLDoc(filename)
-      {
-        if (window.ActiveXObject)
-        {
-          xhttp = new ActiveXObject("Msxml2.XMLHTTP");
-        }
-        else 
-        {
-          xhttp = new XMLHttpRequest();
-        }
-        xhttp.open("GET", filename, false);
-        xhttp.send("");
-        return xhttp.responseXML;
-      }
-
-      function displayResult()
-      {
-        xml = loadXMLDoc("NewspaperArticles.xml");
-        xsl = loadXMLDoc("GermanArticles.xsl");
-        // code for IE
-        if (window.ActiveXObject)
-        {
-          ex = xml.transformNode(xsl);
-          document.getElementById("article_zone").innerHTML = ex;
-        }
-        // code for Chrome, Firefox, Opera, etc.
-        else if (document.implementation && document.implementation.createDocument)
-        {
-          xsltProcessor = new XSLTProcessor();
-          xsltProcessor.importStylesheet(xsl);
-          resultDocument = xsltProcessor.transformToFragment(xml, document);
-          document.getElementById("article_zone").appendChild(resultDocument);
-        }
-      }
-    </script>
-
-    <script src="//use.edgefonts.net/unifrakturmaguntia:n4:all.js"></script>
-
-    <!-- Bicentennial Logo:  https://en.wikipedia.org/wiki/United_States_Bicentennial -->
-    <link rel="stylesheet" type="text/css" href="stylesheets/CarnellRettgersFamily.css">
-    <link rel="shortcut icon" type="image/png" href="favicon.png"/>
-
-    <!--<link rel="stylesheet" type="text/css" href="stylesheets/bootstrap.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
-    <script src="javascripts/bootstrap.min.js"></script>-->
-
-    <!-- Latest compiled and minified CSS -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
-    <!-- Optional theme -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous">
-    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>    
-    <!-- Latest compiled and minified JavaScript -->
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>    
-
-    <!-- all paragraphs in indented similarly -->
-    <style>
-      p {text-indent: 10pt;}
-    </style>
-
-    <title>German Newspaper Articles</title>
-  </head>
-  
-  <body onload="displayResult()">
-      <div id="includeHeader"></div><script>$("#includeHeader").load("navbar1.html");</script>
-
-    <div class="container-fluid" style="padding:0">
-      <img class="img-responsive" src="images/ReadingAdler17961129.PNG" alt="ReadingAdler" style="width:100%"/> 
-    </div>
-
-    <div class="jumbotron-fluid" style="padding-left:15px">
-      <h1>Carnell-Rettgers Family History</h1>
-      <h3>German Translation Newspaper Articles</h3>
-    </div>
-
-    <div class="container-fluid">
-      <h4>Notes</h4>
-      <ul>
-        <li>These articles primarily come from the <a href="https://chroniclingamerica.loc.gov/lccn/sn83025908/" target="_blank" rel="noopener noreferrer">Reading Adler</a> newspaper from Reading, Pennsylvania.  The articles were originally written in the Fraktur German type</li>
-        <li>Translations were performed primarily using <a href="https://translate.google.com/" target="_blank" rel="noopener noreferrer">Google Translate</a>.</li>
-        <li>Because these articles are all printed prior to 1920, they are in the public domain.</li>
-        <li>The Fraktur script is the <a href="http://unifraktur.sourceforge.net/maguntia.html" target="_blank" rel="noopener noreferrer">UniFrakturMaguntia</a> typeface from the <a href="https://edgewebfonts.adobe.com/index">Adobe Edge Web Fonts</a> Project</li>
-        <li>For more information, see this <a href="https://www.familysearch.org/wiki/en/German_Genealogical_Word_List" target="_blank" rel="noopener noreferrer">German word list</a> and this <a href="http://web.library.yale.edu/cataloging/music/fraktur">Fraktur translation page</a>.</li>
-        <li>The Unicode long s is rendered: &#383; and <span class="fraktur-small">&#383;</span></li>
-        <li>The Unicode eszett or ss is rendered: &#223; and <span class="fraktur-small">&#223;</span></li>
-        <li>Other characters include:  &ouml; &uuml; &auml; and <span class="fraktur-small">&#246; &#252; &#228;</span></li>
-      </ul>
-    </div>
-    <hr>
-    <div id="article_zone" ></div>
-    <div id="includeFooter"></div><script>$("#includeFooter").load("footer.html");</script>
-  </body>
+<!DOCTYPE HTML>
+<html><!-- Copyright 2018 Robert Carnell --><!-- Generated from NewspaperArticles.xml by GermanArticles.xsl.  Do not edit by hand. -->
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta name="description" content="Carnell-Rettgers Genealogy">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="robots" content="noindex">
+      <meta name="copyright" content="2018 Robert Carnell"><script src="//use.edgefonts.net/unifrakturmaguntia:n4:all.js"></script><link rel="stylesheet" type="text/css" href="stylesheets/CarnellRettgersFamily.css">
+      <link rel="shortcut icon" type="image/png" href="favicon.png">
+      <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+      <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous"><script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script><script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script><style>
+                    p {text-indent: 10pt;}
+                </style>
+      <title>German Newspaper Articles</title>
+   </head>
+   <body>
+      <div id="includeHeader"></div><script>$("#includeHeader").load("navbar1.html");</script><div class="container-fluid" style="padding:0"><img class="img-responsive" src="images/ReadingAdler17961129.PNG" alt="ReadingAdler" style="width:100%"></div>
+      <div class="jumbotron-fluid" style="padding-left:15px">
+         <h1>Carnell-Rettgers Family History</h1>
+         <h3>German Translation Newspaper Articles</h3>
+      </div>
+      <div class="container-fluid">
+         <h4>Notes</h4>
+         <ul>
+            <li>These articles primarily come from the <a href="https://chroniclingamerica.loc.gov/lccn/sn83025908/" target="_blank" rel="noopener noreferrer">Reading Adler</a> newspaper from Reading, Pennsylvania.  The articles were originally written in the
+               Fraktur German type</li>
+            <li>Translations were performed primarily using <a href="https://translate.google.com/" target="_blank" rel="noopener noreferrer">Google Translate</a>.</li>
+            <li>Because these articles are all printed prior to 1920, they are in the public domain.</li>
+            <li>The Fraktur script is the <a href="http://unifraktur.sourceforge.net/maguntia.html" target="_blank" rel="noopener noreferrer">UniFrakturMaguntia</a> typeface from the <a href="https://edgewebfonts.adobe.com/index">Adobe Edge Web Fonts</a> Project</li>
+            <li>For more information, see this <a href="https://www.familysearch.org/wiki/en/German_Genealogical_Word_List" target="_blank" rel="noopener noreferrer">German word list</a> and this <a href="http://web.library.yale.edu/cataloging/music/fraktur">Fraktur translation page</a>.</li>
+            <li>The Unicode long s is rendered: ſ and <span class="fraktur-small">ſ</span></li>
+            <li>The Unicode eszett or ss is rendered: ß and <span class="fraktur-small">ß</span></li>
+            <li>Other characters include:  ö ü ä and <span class="fraktur-small">ö ü ä</span></li>
+         </ul>
+      </div>
+      <hr>
+      <div id="article_zone">
+         <h3>Addams, Eva Van Reed</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 29 Aug 1826, pg: 2, column: 4</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111523933399" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div> Starb — geſtern Morgen, in Heidelberg Taunſchip, Eva Addams, Gattin des Hrn. William Addams, Eſq. unſeres Repraſentantauten im Congreß, im 49ſten Jahre ihres Alters. </div></div>
+         <div class="newspaper"><div> Starb — geſtern Morgen, in Heidelberg Taunſchip, Eva Addams, Gattin des Hrn. William Addams, Eſq. unſeres Repraſentantauten im Congreß, im 49ſten Jahre ihres Alters. </div></div>
+         <div class="newspaper"><div> Died — yesterday morning in Heidelberg Township, Eva Addams, wife of Mr. William Addams, Esq. our Representative in Congress, in the 49th year of her age. </div></div>
+         <h3>Addams, William</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 1 Jun 1858, pg: 2, column: 7</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524001463" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>in Spring Taunſchip, am letzten Sonntag Morgens um etwa 1 uhr, gan unerwartet, der Achtbare William Addams, im Alter von 81 Jahren, 1 Monat u. 22 Tagen.  Der Verſtorbene war in früherer Zeitdeite Jahre lang Capitän des Readinger Trupps, repraſentirte dieſen Diſtrift im Congreß der Ber. Staaten von 1824-28, und wurde nachber durch von Gouvernör als einer der Schülfs richetr unſerer Court angeſtellt, welches Amt er längere Zeit bediente.  Friede ſeiner Aſche</div></div>
+         <div class="newspaper"><div>in Spring Taunſchip, am letzten Sonntag Morgens um etwa 1 uhr, gan unerwartet, der Achtbare William Addams, im Alter von 81 Jahren, 1 Monat u. 22 Tagen.  Der Verſtorbene war in früherer Zeitdeite Jahre lang Capitän des Readinger Trupps, repraſentirte dieſen Diſtrift im Congreß der Ber. Staaten von 1824-28, und wurde nachber durch von Gouvernör als einer der Schülfs richetr unſerer Court angeſtellt, welches Amt er längere Zeit bediente.  Friede ſeiner Aſche</div></div>
+         <div class="newspaper"><div> in Spring Township, on last Sunday morning at about 1 o'clock, unexpectedly, the Honorable William Addams, aged 81 years, 1 month and 22 days. The deceased was Captain of the Reading Militia for years, represented this district in the Congress of the United States from 1824-28, and was later appointed by the Governor as a Justice of the Court, which office he served for a long time. Peace of his ashes </div></div>
+         <h3>Bechtel, Catharine Bollman</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 29 Nov 1814, pg: 3, column: 1</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524089973" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Verſtarb — am 12ten dieſes, in einem Alter von 54 Jahren, 5 Monaten und 5 Tagen, Frau Maria Catharina Bechtel, hinterlakene Witwe des mrzlich verſtorbenen Chriſtian Bechtel Von Cumru Taunſchip, dieſer Caunty.</div></div>
+         <div class="newspaper"><div>Verſtarb — am 12ten dieſes, in einem Alter von 54 Jahren, 5 Monaten und 5 Tagen, Frau Maria Catharina Bechtel, hinterlakene Witwe des mrzlich verſtorbenen Chriſtian Bechtel Von Cumru Taunſchip, dieſer Caunty.</div></div>
+         <div class="newspaper"><div>Died — on this 12th, in an age of 54 years, 5 months, and 5 days, Mrs. Maria Catharine Bechtel widow of the recently deceased Christian Bechtel from Cumru Township, this County.</div></div>
+         <h3>Bechtel, Christian</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 8 Nov 1814, pg: 3, column: 2</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524090039" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — Am 1ſten dieſes, Chriſtian Bechtel, in einem Alter von ohngeſahr 62 Jahren, ein alter und hoch geſchazter Einwohrier von Cumru Taunſchip, in dieſer Caunty</div></div>
+         <div class="newspaper"><div>Starb — Am 1ſten dieſes, Chriſtian Bechtel, in einem Alter von ohngeſahr 62 Jahren, ein alter und hoch geſchazter Einwohrier von Cumru Taunſchip, in dieſer Caunty</div></div>
+         <div class="newspaper"><div>Died — on this first, Christian Bechtel, in an old age of 62 years, an old and wealthy resident of Cumru Township, this county.</div></div>
+         <h3>Bechtel, John</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 26 Jan 1847, pg: 2, column: 6</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524090078" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — in der Nacht von 17ten Dieſes, in Cumru Taunſchip, John Bechtel, im Alter von 67 Jahren, 2 Monaten und 14 Tagen.</div></div>
+         <div class="newspaper"><div>Starb — in der Nacht von 17ten Dieſes, in Cumru Taunſchip, John Bechtel, im Alter von 67 Jahren, 2 Monaten und 14 Tagen.</div></div>
+         <div class="newspaper"><div>Died — at night on this 17th, in Cumru Township, John Bechtel, at the age of 67 years, 2 months, and 14 days.</div></div>
+         <h3>Bechtel, Jr, Christian</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 16 Apr 1839, pg: 2, column: 5</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524090134" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — am letzten Samſtag, in Cumru Taunſchip, Chriſtian Bechtel, im Alter von [ctwa] 53 Jahren</div></div>
+         <div class="newspaper"><div>Starb — am letzten Samſtag, in Cumru Taunſchip, Chriſtian Bechtel, im Alter von [ctwa] 53 Jahren</div></div>
+         <div class="newspaper"><div>Died — last Satuday in Cumru Township, Christian Bechtel, aged 53 years.</div></div>
+         <h3>DeTurk, Phillip</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 28 Nov 1815, pg: 3, column: 1</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524874221" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><p>Verſtarb, von etlichen Wuchen, Philip de Turk, ein alter Einwohner von Oley Taunſchip und etliche Tage darnach deser Bruder, Johannes de Turk, ein alter Einwohner von Exeter Taunſchip, beyde von dieſer Caunty.</p></div>
+         <div class="newspaper"><p>Verſtarb, von etlichen Wuchen, Philip de Turk, ein alter Einwohner von Oley Taunſchip und etliche Tage darnach deser Bruder, Johannes de Turk, ein alter Einwohner von Exeter Taunſchip, beyde von dieſer Caunty.</p></div>
+         <div class="newspaper"><p>Died, of several diseases, Philip DeTurk, an old resident of Oley Township and several days after his brother, Johannes DeTurk, an old resident of Exeter Township, both by this County.</p></div>
+         <h3>Deturk, Abraham</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 21 Apr 1829, pg: 3, column: 2</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524090853" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><p>Starb — am letzten Sonntag Morgen, Abraham Deturk, ein alter und geſchatzter Burger von Oley Taunſchip, dieſer Caunty</p></div>
+         <div class="newspaper"><p>Starb — am letzten Sonntag Morgen, Abraham Deturk, ein alter und geſchatzter Burger von Oley Taunſchip, dieſer Caunty</p></div>
+         <div class="newspaper"><p>Died — on the last Sunday morning, Abraham Deturk, an old and valued citizen of Oley Township, this County.</p></div>
+         <h3>Deturk, Catharine Kerst</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 27 Jul 1841, pg: 2, column: 6</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111525144115" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div> Starb — am 22ſten Dieſes, in Amity Taunſchip, dieſer Caunty, Catharina Deturk, Wittwe des verſtorbenen Samuel Deturk, im Alter von 71 Jahren, 4 Monaten und 6 Tagen</div> </div>
+         <div class="newspaper"><div> Starb — am 22ſten Dieſes, in Amity Taunſchip, dieſer Caunty, Catharina Deturk, Wittwe des verſtorbenen Samuel Deturk, im Alter von 71 Jahren, 4 Monaten und 6 Tagen</div> </div>
+         <div class="newspaper"><div> Died — on 22nd of this month, in Amity Township, this County, Catharina Deturk, widow of the deceased Samuel Deturk, at the age of 71 years, 4 months and 6 days</div> </div>
+         <h3>Evans, Philip</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 29 Sep 1835, pg: 2, column: 4</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111523838748" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — in der letzten Freytags Nacht, Philip T Evans, von Cumru Taunſchip, im 66ſten Jahres ſeines Alters</div></div>
+         <div class="newspaper"><div>Starb — in der letzten Freytags Nacht, Philip T Evans, von Cumru Taunſchip, im 66ſten Jahres ſeines Alters</div></div>
+         <div class="newspaper"><div>Died — on the last Friday night, Philip T Evans, of Cumru Township, in his 66th year of his age</div></div>
+         <h3>Griesemer, Jacob</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 06 May 1845, pg: 2, column: 6</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524017604" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div> Starb — in der letzen Samſtags Nacht in Oley, Jacob H. Grieſemer, ungefahr 50 Jahre alt. </div></div>
+         <div class="newspaper"><div> Starb — in der letzen Samſtags Nacht in Oley, Jacob H. Grieſemer, ungefahr 50 Jahre alt. </div></div>
+         <div class="newspaper"><div> Died — on the last Saturday night in Oley, Jacob H. Griesemer, about 50 years old. </div></div>
+         <h3>Griesemer, Rebecca Van Reed</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 30 Mar 1824, pg: 3, column: 1</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524020360" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div> Starb — am 22ſten Marz, in Oley Taunſchip, Frau Peggy Grieſemer, Gattin des Hrn. Jacob Grieſemer, im 24ſten Jahre ihres Alters.</div></div>
+         <div class="newspaper"><div> Starb — am 22ſten Marz, in Oley Taunſchip, Frau Peggy Grieſemer, Gattin des Hrn. Jacob Grieſemer, im 24ſten Jahre ihres Alters.</div></div>
+         <div class="newspaper"><div> Died — On the 22nd of March, in Oley Taunschip, Mrs. Peggy Griesemer, wife of Mr. Jacob Griesemer, in the 24th year of her age. </div></div>
+         <h3>Herbein, Peter</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 28 Nov 1809, pg: 2, column: 3</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524874842" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Verheyrathet — durch den Ehrw. Hrn. Pauli, Sonntags den 12ten inſtehenden November, Hr. Peter Herbein, von Oley, mit Miß Suſanna Vanreid, von Cumru.</div></div>
+         <div class="newspaper"><div>Verheyrathet — durch den Ehrw. Hrn. Pauli, Sonntags den 12ten inſtehenden November, Hr. Peter Herbein, von Oley, mit Miß Suſanna Vanreid, von Cumru.</div></div>
+         <div class="newspaper"><div>Married — by the Venerable Mr. Pauli, Sunday the 12th November, Mr. Peter Herbein, from Oley, with Miss Susanna Van Reed, from Cumru.</div></div>
+         <h3>Herbein, Peter</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 17 Jun 1828, pg: 3, column: 3</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111525013650" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div> Verſtarb — am letztern Dienſtag, in Oley Taunſchip, dieſer Caunty, Peter Herbein, im 61ſten Lebensjahre </div></div>
+         <div class="newspaper"><div> Verſtarb — am letztern Dienſtag, in Oley Taunſchip, dieſer Caunty, Peter Herbein, im 61ſten Lebensjahre </div></div>
+         <div class="newspaper"><div> Died — this past Tuesday in Oley Township, this County, Peter Herbein, in his 61st year </div></div>
+         <h3>High, Catharine Van Reed</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 2 Apr 1822, pg: 3, column: 1</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111522633744" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Verſtarb, am leztern Mittwoch, in Elſaß Taunſchip, Catharina Hoch, Gattin des Capitain William Hoch und Tochter des veſtarbenen John Vanried, im 35ſten Jahre ihres Alters.</div></div>
+         <div class="newspaper"><div>Verſtarb, am leztern Mittwoch, in Elſaß Taunſchip, Catharina Hoch, Gattin des Capitain William Hoch und Tochter des veſtarbenen John Vanried, im 35ſten Jahre ihres Alters.</div></div>
+         <div class="newspaper"><div>Died last Wednesday, in Alsace Township, Catharina High, wife of Captain William High, and daughter of the late John Vanried, in her thirty-fifth year.</div></div>
+         <h3>High, Daniel</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 10 Sep 1839, pg: 2, column: 4</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111522632502" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — am 3ten, in Cumru Taunſchip, dieſer Caunty, Daniel v. R. Hoch, in ſeinem 32ſten Lebensjahre</div></div>
+         <div class="newspaper"><div>Starb — am 3ten, in Cumru Taunſchip, dieſer Caunty, Daniel v. R. Hoch, in ſeinem 32ſten Lebensjahre</div></div>
+         <div class="newspaper"><div>Died — on the 3rd, in Cumru Township, this County, Daniel V. R. High, in his 32nd year of life</div></div>
+         <h3>High, John</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 16 Apr 1861, pg: 2, column: 6</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524022162" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div> Starb — in Williamsport, Staat Indiana, am 30ſten Marz, John V. R. Hoch, jungſter Sohn des verſt, Gen. William Hoch, ehemals von Berks Caunty, Pa, im Alter von 39 Jahren und 27 Tagen. </div></div>
+         <div class="newspaper"><div> Starb — in Williamsport, Staat Indiana, am 30ſten Marz, John V. R. Hoch, jungſter Sohn des verſt, Gen. William Hoch, ehemals von Berks Caunty, Pa, im Alter von 39 Jahren und 27 Tagen. </div></div>
+         <div class="newspaper"><div> Died — in Williamsport, Indiana, on the 30th of March, John V. R. Hoch, youngest son of Gen. William Hoch, formerly of Berks Caunty, Pa, at the age of 39 years and 27 days. </div></div>
+         <h3>High, William</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 21 Jan 1806, pg: 2, column: 3</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524091435" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Verheyrathet — am leztern Sontag der acht Tagen, Herr Wilhelm Hoch, von Elſaß, mit der liebensmurdigen Miß Catharina Vanread, von Cumru.</div></div>
+         <div class="newspaper"><div>Verheyrathet — am leztern Sontag der acht Tagen, Herr Wilhelm Hoch, von Elſaß, mit der liebensmurdigen Miß Catharina Vanread, von Cumru.</div></div>
+         <div class="newspaper"><div>Married on the last Sunday per eight days, Mr. Wilhelm Hoch, of Alsace, with the lovely Miss Catharina Van Reed, of Cumru.</div></div>
+         <h3>High, William</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 1 Apr 1851, pg: 2, column: 7</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111522635915" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — allhier, in der letzten Freitags Nacht, nach einem [], Gen. William Hoch, im Alter von 65 Jahren, 2 Monaten und 15 Tagen. [unreadable]</div></div>
+         <div class="newspaper"><div>Starb — allhier, in der letzten Freitags Nacht, nach einem [], Gen. William Hoch, im Alter von 65 Jahren, 2 Monaten und 15 Tagen. [unreadable]</div></div>
+         <div class="newspaper"><div>Died — in this place, on the last Friday night, after [], Gen. William Hoch, at the age of 65 years, 2 months and 15 days. [unreadable]</div></div>
+         <h3>Hoch, Esther </h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 25 Jan 1848, pg: 2, column: N/A</li>
+            <li><a href="" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur">
+<div> — am letzten Sonntag Nachmittag, in dieſer Stadt, Esther Hoch, Tochter des verstorbenen Isaac Hoch, im Alter von 56
+Jahren und 10 Monaten. [Die Verwandten und Freunde der Familie sind freundschaftlich ersucht dem Leichenbegängniß, ohne fernere
+Einladung, beyzuwohnen, von ihrer letzherigen Wohnung, (No. 44, Nord 5te Straße,) am Mittwoch Morgen um 11 Uhr, bis nach dem Carl 
+Evans' Begräbnißplatz.]</div>
+		</div>
+         <div class="newspaper">
+<div> — am letzten Sonntag Nachmittag, in dieſer Stadt, Esther Hoch, Tochter des verstorbenen Isaac Hoch, im Alter von 56
+Jahren und 10 Monaten. [Die Verwandten und Freunde der Familie sind freundschaftlich ersucht dem Leichenbegängniß, ohne fernere
+Einladung, beyzuwohnen, von ihrer letzherigen Wohnung, (No. 44, Nord 5te Straße,) am Mittwoch Morgen um 11 Uhr, bis nach dem Carl 
+Evans' Begräbnißplatz.]</div>
+		</div>
+         <div class="newspaper">
+<div>— last Sunday afternoon, in this city, Esther Hoch, daughter of the late Isaac Hoch, at the age of 56 years and 
+10 months. [Relatives and friends of the family are kindly requested to attend the funeral, without further invitation, from her 
+last residence (No. 44 North 5th Street) on Wednesday morning at 11 o'clock, to the Carl Evans' burial ground.]</div>
+		</div>
+         <h3>Hoch, Isaac</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 4 Dec 1838, pg: 2, column: 4</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111542550023" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — am letzten Dienſtag, an einer Auszehrung Isaac Hoch, Sohn von Gen. William Hoch, in Poplar Neck, Elſaß Taunſchip, Berks Caunty, im 19ten Jahre ſeines Alters.</div></div>
+         <div class="newspaper"><div>Starb — am letzten Dienſtag, an einer Auszehrung Isaac Hoch, Sohn von Gen. William Hoch, in Poplar Neck, Elſaß Taunſchip, Berks Caunty, im 19ten Jahre ſeines Alters.</div></div>
+         <div class="newspaper"><div>Died — last Tuesday, a wasting Isaac High, son of Gen. William High, in Poplar Neck, Alsace Township, Berks County, in the 19th year of his age.</div></div>
+         <h3>Hottenstein, Catharina Spohn</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 24 Dec 1839, pg: 2, column: 5</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111525133206" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div> Starb — am 16ten dieſes Monats, Frau Catharina Hottenſtein, Gattin des Hrn. Heinrich Hottenſtein, von Maidencriek Taunſchip, dieſer Caunty, im 72ſten Jahre ihres Alters </div></div>
+         <div class="newspaper"><div> Starb — am 16ten dieſes Monats, Frau Catharina Hottenſtein, Gattin des Hrn. Heinrich Hottenſtein, von Maidencriek Taunſchip, dieſer Caunty, im 72ſten Jahre ihres Alters </div></div>
+         <div class="newspaper"><div> Died — on the 16th of this month, Mrs. Catharina Hottenstein, wife of Mr. Heinrich Hottenstein, of Maidencreek Township, this County, in the 72nd year of her age </div></div>
+         <h3>Hottenstein, Heinrich</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 26 Mar 1844, pg: 2, column: 5</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111525131273" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div> Starb — am 20ſten Dieses, in Maidencriek Taunſchip, Heinrich Hottenſtein, im Alter von 79 Jahren, 4 Monaten und 13 Tagen </div></div>
+         <div class="newspaper"><div> Starb — am 20ſten Dieses, in Maidencriek Taunſchip, Heinrich Hottenſtein, im Alter von 79 Jahren, 4 Monaten und 13 Tagen </div></div>
+         <div class="newspaper"><div> Died — on the 20th of this month, in Maidencreek Township, Heinrich Hottenstein, at the age of 79 years, 4 months and 13 days </div></div>
+         <h3>Hunter, Nicholas</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 2 Sep 1828, pg: 2, column: 3</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111523822099" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — am letztern Dienſtag, in Oley Taunſchip, Nicolaus Jager, ein alter und angeſchener Burger unſerer Caunty</div></div>
+         <div class="newspaper"><div>Starb — am letztern Dienſtag, in Oley Taunſchip, Nicolaus Jager, ein alter und angeſchener Burger unſerer Caunty</div></div>
+         <div class="newspaper"><div>Died — last Tuesday, in Oley Township, Nicholas Hunter, an old and interesting citizen of our County</div></div>
+         <h3>Koller, Enoch</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 9 Oct 1821, pg: 3, column: 1</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524093045" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Verſtarb — in lezterer Donnerſtags Nacht, Enoch Koller, Papiermacher von Elſaß Taunſchip, dieſer County, an einem bizigen Fieber, im ſten Jahre ſeines Alters — er hinterließ eine Wittwe und zwolf noch unmundige Kinder.</div></div>
+         <div class="newspaper"><div>Verſtarb — in lezterer Donnerſtags Nacht, Enoch Koller, Papiermacher von Elſaß Taunſchip, dieſer County, an einem bizigen Fieber, im ſten Jahre ſeines Alters — er hinterließ eine Wittwe und zwolf noch unmundige Kinder.</div></div>
+         <div class="newspaper"><div>Died — in the last Thursday night, Enoch Koller, papermaker of Alsace Township, this County, on a bit of a fever, in the first year of his age, he left behind a widow and twelve children</div></div>
+         <h3>Koller, Maria Bitting</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 21 Dec 1824, pg: 3, column: 2</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524093215" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — am leztern Samſtag, Frau Maria Coller, hinterlatzene Wittwe des verſtorbenen Enoch Coller, von Elſaß, im 49ſten Jahre ihres Alters.</div></div>
+         <div class="newspaper"><div>Starb — am leztern Samſtag, Frau Maria Coller, hinterlatzene Wittwe des verſtorbenen Enoch Coller, von Elſaß, im 49ſten Jahre ihres Alters.</div></div>
+         <div class="newspaper"><div>Died — on the last Saturday, Mrs. Maria Coller, widow of Enoch Coller, from Alsace, in the 49th year of her age.</div></div>
+         <h3>Lebo, Regina Theiss</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 21 Jan 1823, pg: 2, column: 3</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111523813929" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Verſtarb, am 20ſten leztern December, am Fieber, Regina Lebo, Gattin des Hrn. Heinrich Lebo, in Bethel Taunſchip, Berks Caunty, im 50ſten Jahre ihres Alters</div></div>
+         <div class="newspaper"><div>Verſtarb, am 20ſten leztern December, am Fieber, Regina Lebo, Gattin des Hrn. Heinrich Lebo, in Bethel Taunſchip, Berks Caunty, im 50ſten Jahre ihres Alters</div></div>
+         <div class="newspaper"><div>Died, on 20th of December, from fever, Regina Lebo, wife of the Honorable Heinrich Lebo, in Bethel Township, Berks County, in the 50th year of her age</div></div>
+         <h3>Leiss, Heinrich</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 18 Sep 1827, pg: 3, column: 1</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524009123" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div> Starb — am letztern Samſtag Morgen, in Elſaß Taunſchip, Heinrich Leiß, in einem Alter von 42 Jahren. </div></div>
+         <div class="newspaper"><div> Starb — am letztern Samſtag Morgen, in Elſaß Taunſchip, Heinrich Leiß, in einem Alter von 42 Jahren. </div></div>
+         <div class="newspaper"><div> Died — on the last Saturday morning, in Alsace Township, Heinrich Leiss, at the age of 42 years. </div></div>
+         <h3>Leiss, Henry</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 2 Jan 1810, pg: 2, column: 3</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524102560" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Verheyratet — am 24ſten, durch den Ehrw. Hrn. Pauli, Hr. Heinrich Leiß von Elſaß Taunſchip mit Miß Hanna Vanried, von Cumru Taunſchip</div></div>
+         <div class="newspaper"><div>Verheyratet — am 24ſten, durch den Ehrw. Hrn. Pauli, Hr. Heinrich Leiß von Elſaß Taunſchip mit Miß Hanna Vanried, von Cumru Taunſchip</div></div>
+         <div class="newspaper"><div>Married — on the 24th, by the Venerable Mr. Pauli, Hr. Heinrich Leiss von Alsass Township with Miss Hanna Van Reed, by Cumru Township</div></div>
+         <h3>Ludwig, John</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 5 Feb 1811, pg: 2, column: 3</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524102639" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Verheyrathet — vor etlichen Wochen, Hr. Johann Ludwig, von Amity Taunſchip, mit Miſs Sarah Bechtel von Cumru Taunſchip, dieſer Caunty</div></div>
+         <div class="newspaper"><div>Verheyrathet — vor etlichen Wochen, Hr. Johann Ludwig, von Amity Taunſchip, mit Miſs Sarah Bechtel von Cumru Taunſchip, dieſer Caunty</div></div>
+         <div class="newspaper"><div>Married — several weeks ago, Mr. Johann Ludwig, from Amity Township, with Miss Sarah Bechtel from Cumru Township, this County</div></div>
+         <h3>Maurer, Daniel</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 13 Jul 1847, pg: 2, column: 6</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111522627998" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — allhier, am 5ten Dieſes, Daniel Maurer, in 64ſten Jahre ſeines Alters</div></div>
+         <div class="newspaper"><div>Starb — allhier, am 5ten Dieſes, Daniel Maurer, in 64ſten Jahre ſeines Alters</div></div>
+         <div class="newspaper"><div>Died — in this place, on the 5th of this month, Daniel Maurer, in the 64th year of his age</div></div>
+         <h3>Maurer, Elizabeth Reese</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 6 Dec 1859, pg: 2, column: 6</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111522620286" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — am 28ſten Nov., in dieſer Stadt, Eliſabeth Maurer, Wittwe von Daniel Maurer, im Alter von 76 Jahren, 8 Monaten und 14 Tagen.</div></div>
+         <div class="newspaper"><div>Starb — am 28ſten Nov., in dieſer Stadt, Eliſabeth Maurer, Wittwe von Daniel Maurer, im Alter von 76 Jahren, 8 Monaten und 14 Tagen.</div></div>
+         <div class="newspaper"><div>Died — on 28th of Nov., in this town, Elisabeth Maurer, widow of Daniel Maurer, at the age of 76 years, 8 months and 14 days.</div></div>
+         <h3>Nagel, Peter</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 25 Nov 1834, pg: 2, column: 5</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524957394" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div> Starb — am 20ſten Dieſes, ganz plotzlich, an einem Schlagfluße, Peter Nagel, Eſq.  ein geſaatzter Burger dieſer Stadt und ein Soldat unſerer Revolution, im 85ſten Jahre ſeines Alters </div></div>
+         <div class="newspaper"><div> Starb — am 20ſten Dieſes, ganz plotzlich, an einem Schlagfluße, Peter Nagel, Eſq.  ein geſaatzter Burger dieſer Stadt und ein Soldat unſerer Revolution, im 85ſten Jahre ſeines Alters </div></div>
+         <div class="newspaper"><div> Died — on the 20th of this month, quite suddenly, of a stroke, Peter Nagel, Esq. a citizen of this city and a soldier of our Revolution, in his 85th year </div></div>
+         <h3>Nagel, Sara Hottenstein Hoch</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 22 Aug 1843, pg: 2, column: 6</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524956268" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — am 18ten Dieſes in dieſer Stadt, Sara Nagel, Witwe von Peter Nagel, Eſq., im Alter von 76 Jahren, 6 Monaten und 2 Tagen.</div></div>
+         <div class="newspaper"><div>Starb — am 18ten Dieſes in dieſer Stadt, Sara Nagel, Witwe von Peter Nagel, Eſq., im Alter von 76 Jahren, 6 Monaten und 2 Tagen.</div></div>
+         <div class="newspaper"><div>Died — on the 18th of this in this city, Sara Nagel, widow of Peter Nagel, Esq., Aged 76 years, 6 months and 2 days.</div></div>
+         <h3>Reber, Sara High</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 17 Apr 1849, pg: 2, column: 5</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111526349807" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div> Starb — am letzten Samſtag, in Bern, an der Auszehrung, Sara Reber, Gattin von Hrn. Benneville Reber, und Tochter von Gen. William Hoch, in Alter von etwa 30 Jahren </div></div>
+         <div class="newspaper"><div> Starb — am letzten Samſtag, in Bern, an der Auszehrung, Sara Reber, Gattin von Hrn. Benneville Reber, und Tochter von Gen. William Hoch, in Alter von etwa 30 Jahren </div></div>
+         <div class="newspaper"><div> Died — on last Saturday, in Bern, of consumption, Sara Reber, wife of Mr. Benneville Reber, and daughter of Gen. William High, at the age of about 30 years </div></div>
+         <h3>Reber, Valentine</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 16 Jul 1805, pg: 3, column: 2</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524103848" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Verheyrathet — am Sonntag Abend, Herr Valentin Reber, von Bern Taunſchip, mit der liebensmurdigen Miß Magdalena Vanread, von Cumru.</div></div>
+         <div class="newspaper"><div>Verheyrathet — am Sonntag Abend, Herr Valentin Reber, von Bern Taunſchip, mit der liebensmurdigen Miß Magdalena Vanread, von Cumru.</div></div>
+         <div class="newspaper"><div>Married — on Sunday evening, Mr. Valentin Reber, of Bern Township, with the lovable Miss Magdalena Van Reed, of Cumru.</div></div>
+         <h3>Rothermel, Leonard</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 15 Nov 1836, pg: 2, column: 5</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111522465125" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — am letzten Dienſtag, in Maidencreik Taunſchip, dieſer Caunty, Leonhard Rothermel, im 64ſten Jahre ſeines Alters</div></div>
+         <div class="newspaper"><div>Starb — am letzten Dienſtag, in Maidencreik Taunſchip, dieſer Caunty, Leonhard Rothermel, im 64ſten Jahre ſeines Alters</div></div>
+         <div class="newspaper"><div>Died — last Tuesday, in Maidencreek Township, this County, Leonhard Rothermel, in the 64th year of his age.</div></div>
+         <h3>Rothermel, Paul</h3>
+         <ul>
+            <li>Der liberale Beobachter, Tuesday, 07 Jun 1842, pg: 3, column: 3</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111644454790" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb am 13ten Mai, in Maidencriek Taunſchip, Paul Rothermel, im Alter von 65 Jahren, 9 Monaten, und 7 Tagen</div></div>
+         <div class="newspaper"><div>Starb am 13ten Mai, in Maidencriek Taunſchip, Paul Rothermel, im Alter von 65 Jahren, 9 Monaten, und 7 Tagen</div></div>
+         <div class="newspaper"><div>Died May 13th, in Maidencreek Township, Paul Rothermel, aged 65 years, 9 months, and 7 days</div></div>
+         <h3>Rothermel, Paul</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 31 May 1842, pg: 2, column: 6</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111644457761" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb am 13ten May, in Maidencriek Taunſchip, dieſer Caunty, Paul Rothermel, im Alter von 65 Jahren, 9 Monaten, und 7 Tagen.</div></div>
+         <div class="newspaper"><div>Starb am 13ten May, in Maidencriek Taunſchip, dieſer Caunty, Paul Rothermel, im Alter von 65 Jahren, 9 Monaten, und 7 Tagen.</div></div>
+         <div class="newspaper"><div>Died on May 13th, in Maidencreek Township, this County, Paul Rothermel, aged 65 years, 9 months, and 7 days</div></div>
+         <h3>Rothermel, Peter</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 16 Sep 1823, pg: 3, column: 2</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524103972" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Verſtarb, in der leztern Dienſtags Nacht, Peter Rothermel, ein alter und fehr geſchazter Burger von Elſaß Taunſchip, im 63ſten Jahre ſeines Alters.</div></div>
+         <div class="newspaper"><div>Verſtarb, in der leztern Dienſtags Nacht, Peter Rothermel, ein alter und fehr geſchazter Burger von Elſaß Taunſchip, im 63ſten Jahre ſeines Alters.</div></div>
+         <div class="newspaper"><div>Died, on last Tuesday night, Peter Rothermel, an old and honored citizen of Alsace Township, in the 63rd year of his age.</div></div>
+         <h3>Rothermel, Peter</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 01 Apr 1856, pg: 2, column: 7</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111522460840" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — am letzten Freitag, in Mühlenberg, am Schlagſluß, Peter Rothermel, im Alter von 53 Jahren</div></div>
+         <div class="newspaper"><div>Starb — am letzten Freitag, in Mühlenberg, am Schlagſluß, Peter Rothermel, im Alter von 53 Jahren</div></div>
+         <div class="newspaper"><div>Died — on last Friday, in Muhlenberg, of a stroke, Peter Rothermel, in an age of 53 years</div></div>
+         <h3>Ruth, Anna Hoch</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 12 Jul 1842, pg: 3, column: 3</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111525046343" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div> Starb — am 6ten Dieſes, in Cumru Taunſchip, Anna Ruth, Gattin von Elijah Ruth und Tochter von Gen. William Hoch, im Alter von 32 Jahren, 6 Monaten und 10 Tagen. </div></div>
+         <div class="newspaper"><div> Starb — am 6ten Dieſes, in Cumru Taunſchip, Anna Ruth, Gattin von Elijah Ruth und Tochter von Gen. William Hoch, im Alter von 32 Jahren, 6 Monaten und 10 Tagen. </div></div>
+         <div class="newspaper"><div> Died — on the 6th of this month, in Cumru Township, Anna Ruth, wife of Elijah Ruth and daughter of Gen. William Hoch, at the age of 32 years, 6 months and 10 days. </div></div>
+         <h3>Seltzer, John</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 16 Mar 1858, pg: 2, column: 6</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111524015125" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div> Starb — am 10ten Dieſes, nahe Womelsdorf, John Seltzer, im Alter von 67 Jahren, 3 Monaten, und 24 Tagen </div></div>
+         <div class="newspaper"><div> Starb — am 10ten Dieſes, nahe Womelsdorf, John Seltzer, im Alter von 67 Jahren, 3 Monaten, und 24 Tagen </div></div>
+         <div class="newspaper"><div> Died — on the 10th of this month, near Womelsdorf, John Seltzer, at the age of 67 years, 3 months, and 24 days </div></div>
+         <h3>Van Reed, Ann Heister</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 13 Oct 1846, pg: 2, column: 5</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111523753467" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — am 3ten October, in Amity Taunſchip, Anna Eliſabeth Van Ried, Wittwe von Jacob Van Ried, im 81ſten Jahre ihres Alters</div></div>
+         <div class="newspaper"><div>Starb — am 3ten October, in Amity Taunſchip, Anna Eliſabeth Van Ried, Wittwe von Jacob Van Ried, im 81ſten Jahre ihres Alters</div></div>
+         <div class="newspaper"><div>Died — on October 3rd, in Amity Township, Anna Elizabeth Van Reed, widow of Jacob Van Reed, in the 81st year of her age</div></div>
+         <h3>Van Reed, Henry</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 18 Jul 1826, pg: 3, column: 3</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111523840180" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — in der letztern Donnerſtags Nacht, Heinrich Vanried, von Heidelberg Taunſchip, dieſer Caunty, im 47 Jahre ſeines Alters</div></div>
+         <div class="newspaper"><div>Starb — in der letztern Donnerſtags Nacht, Heinrich Vanried, von Heidelberg Taunſchip, dieſer Caunty, im 47 Jahre ſeines Alters</div></div>
+         <div class="newspaper"><div>Died — on the last Thursday night, Heinrich Vanried, of Heidelberg Taunschip, this Caunty, in 47 years of his age</div></div>
+         <h3>Van Reed, Jacob</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 22 Jan 1839, pg: 3, column: 2</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111523819869" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — am 11ten dieſes Monats, Jacob Van Ried, ein geſchäßter Burger von Amity Taunſchip, dieſer Caunty, in einem Alter von 82 Jahren, 9 Monaten, und 26 Tagen</div></div>
+         <div class="newspaper"><div>Starb — am 11ten dieſes Monats, Jacob Van Ried, ein geſchäßter Burger von Amity Taunſchip, dieſer Caunty, in einem Alter von 82 Jahren, 9 Monaten, und 26 Tagen</div></div>
+         <div class="newspaper"><div>Died — on the 11th of this month, Jacob Van Reed, a citizen of Amity Taunschip, this Caunty, at the age of 82 years, 9 months, and 26 days</div></div>
+         <h3>Van Reed, John</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 25 Apr 1820, pg: 3, column: 1</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111523807275" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Verſtarb, am leztern Dienſtage, John Vanried, im 75ſten Jahre ſeines Alters, ein alter Burger von Cumru Taunſchip, dieſer Caunty</div></div>
+         <div class="newspaper"><div>Verſtarb, am leztern Dienſtage, John Vanried, im 75ſten Jahre ſeines Alters, ein alter Burger von Cumru Taunſchip, dieſer Caunty</div></div>
+         <div class="newspaper"><div>Deceased, on Tuesday night, John Vanried, in his 75th year, a citizen of Cumru Township, this County</div></div>
+         <h3>Van Reed, John</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 29 Jul 1823, pg: 3, column: 2</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111526690816" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div> Verſtarb, am leztern Frentage, an einem Fieber, John Vanried, Papiermacher, ein fehr geſchäzter und würdiger Bürger von Cumru Taunschip, dieſer Caunty, im 38ſten Jahre ſeines Alters </div></div>
+         <div class="newspaper"><div> Verſtarb, am leztern Frentage, an einem Fieber, John Vanried, Papiermacher, ein fehr geſchäzter und würdiger Bürger von Cumru Taunschip, dieſer Caunty, im 38ſten Jahre ſeines Alters </div></div>
+         <div class="newspaper"><div> Died, on last Friday, of a fever, John Van Reed, a papermaker, a respected and worthy citizen of Cumru Township, this County, in the 38th year of his age </div></div>
+         <h3>Van Reed, Mary Reber</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 11 Jul 1854, pg: 2, column: 7</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111523842446" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — am letzten Sonntag, in Heidelberg, Mary, Witwe des ?? Heinrich Van Ried, im 76ſten Jahre ihres Alters</div></div>
+         <div class="newspaper"><div>Starb — am letzten Sonntag, in Heidelberg, Mary, Witwe des ?? Heinrich Van Ried, im 76ſten Jahre ihres Alters</div></div>
+         <div class="newspaper"><div>Died — on the last Sunday in Heidelberg, Mary, widow of ?? Heinrich Van Ried, in the 76th year of her age</div></div>
+         <h3>Zerbe, Barbara Heim</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 9 Sep 1862, pg: 2, column: 6</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111523155127" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — in Bethel Taunſchip, Aug. 21, Barbara, Wittwe von Johannes Zerbe, im Alter von 71 Jahren, 11 Monaten und 27 Tagen</div></div>
+         <div class="newspaper"><div>Starb — in Bethel Taunſchip, Aug. 21, Barbara, Wittwe von Johannes Zerbe, im Alter von 71 Jahren, 11 Monaten und 27 Tagen</div></div>
+         <div class="newspaper"><div>Died — in Bethel Township, Aug. 21, Barbara, widow of Johannes Zerbe, at the age of 71 years, 11 months and 27 days</div></div>
+         <h3>Zerbe, Johannes</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 17 Jun 1862, pg: 2, column: 5</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111523152778" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — in Bethel, Mai 29, Johannes Zerbe, in Alter von 61 Jahren, 5 Monaten, und 29 Tagen</div></div>
+         <div class="newspaper"><div>Starb — in Bethel, Mai 29, Johannes Zerbe, in Alter von 61 Jahren, 5 Monaten, und 29 Tagen</div></div>
+         <div class="newspaper"><div>Died — in Bethel, May 29, Johannes Zerbe, aged 61 years, 5 months, and 29 days</div></div>
+         <h3>Zerbe, Michael</h3>
+         <ul>
+            <li>Reading Adler, Tuesday, 3 Dec 1844, pg: 2, column: 5</li>
+            <li><a href="https://www.genealogybank.com/nbshare/AC01170102183732225111523102059" target="_blank">Link</a></li>
+         </ul>
+         <div class="fraktur"><div>Starb — am 12ten November, in Bethel Taunſchip, dieſer Caunty, Michael Zerbe, im Alter von 67 Jahren, 4 Monaten und 3 Tagen</div></div>
+         <div class="newspaper"><div>Starb — am 12ten November, in Bethel Taunſchip, dieſer Caunty, Michael Zerbe, im Alter von 67 Jahren, 4 Monaten und 3 Tagen</div></div>
+         <div class="newspaper"><div>Died — on November 12, in Bethel Township, this County, Michael Zerbe, at the age of 67 years, 4 months, and 3 days</div></div>
+      </div>
+      <div id="includeFooter"></div><script>$("#includeFooter").load("footer.html");</script></body>
 </html>
