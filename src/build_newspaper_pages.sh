@@ -11,32 +11,56 @@
 #   - Java 11+ and the Saxon-HE jar (plus its xmlresolver dependency)
 #
 # Usage:
-#   SAXON_CLASSPATH=/path/Saxon-HE-12.5.jar:/path/xmlresolver-5.2.2.jar \
-#     src/build_newspaper_pages.sh [repository_path]
-
+#     src/build_newspaper_pages.sh
 set -euo pipefail
 
-REPO="${1:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
-DOCS="${REPO}/docs"
-XML="${DOCS}/NewspaperArticles.xml"
-XSD="${DOCS}/NewspaperArticles.xsd"
+SAXON_VERSION="${SAXON_VERSION:-12.5}"
+XMLRESOLVER_VERSION="${XMLRESOLVER_VERSION:-5.2.2}"
+DOCS="docs"
+# Pages built by this script (each needs <name>.xml, <name>.xsd and <name>.xsl in docs/)
+ALL_PAGES=(
+  NewspaperArticles
+)
 
-if [[ -z "${SAXON_CLASSPATH:-}" ]]; then
-  echo "ERROR: set SAXON_CLASSPATH to the Saxon-HE jar (and xmlresolver jar)" >&2
-  exit 1
+cd "$(dirname "$0")/.."
+
+if [ "$#" -gt 0 ]; then
+  PAGES=("$@")
+else
+  PAGES=("${ALL_PAGES[@]}")
 fi
 
-echo "Validating ${XML} against ${XSD}"
-xmllint --noout --schema "${XSD}" "${XML}"
+# Validate everything first so no page is rebuilt from invalid XML
+for NAME in "${PAGES[@]}"; do
+  echo "Validating ${DOCS}/${NAME}.xml against ${DOCS}/${NAME}.xsd"
+  xmllint --noout --schema "${DOCS}/${NAME}.xsd" "${DOCS}/${NAME}.xml"
+done
 
-transform() {
-  local xsl="$1" out="$2"
-  echo "Building ${out} from ${xsl}"
-  java -cp "${SAXON_CLASSPATH}" net.sf.saxon.Transform \
-    -s:"${XML}" -xsl:"${xsl}" -o:"${out}"
-}
+if [ -z "${SAXON_JAR:-}" ]; then
+  mkdir -p .saxon
+  SAXON_JAR=".saxon/Saxon-HE-${SAXON_VERSION}.jar"
+  RESOLVER_JAR=".saxon/xmlresolver-${XMLRESOLVER_VERSION}.jar"
+  MAVEN="https://repo1.maven.org/maven2"
+  [ -f "$SAXON_JAR" ] || curl -sSfL --retry 4 -o "$SAXON_JAR" \
+    "${MAVEN}/net/sf/saxon/Saxon-HE/${SAXON_VERSION}/Saxon-HE-${SAXON_VERSION}.jar"
+  [ -f "$RESOLVER_JAR" ] || curl -sSfL --retry 4 -o "$RESOLVER_JAR" \
+    "${MAVEN}/org/xmlresolver/xmlresolver/${XMLRESOLVER_VERSION}/xmlresolver-${XMLRESOLVER_VERSION}.jar"
+  CLASSPATH="${SAXON_JAR}:${RESOLVER_JAR}"
+else
+  CLASSPATH="${SAXON_JAR}"
+fi
 
-transform "${DOCS}/NewspaperArticles.xsl" "${DOCS}/NewspaperArticles.html"
-transform "${DOCS}/GermanArticles.xsl"    "${DOCS}/GermanArticles.html"
+for NAME in "${PAGES[@]}"; do
+  echo "Transforming with Saxon-HE ${SAXON_VERSION} -> ${DOCS}/${NAME}.html"
+  java -cp "$CLASSPATH" net.sf.saxon.Transform \
+    -s:"${DOCS}/${NAME}.xml" \
+    -xsl:"${DOCS}/${NAME}.xsl" \
+    -o:"${DOCS}/${NAME}.html"
+done
 
-echo "Done"
+java -cp "$CLASSPATH" net.sf.saxon.Transform \
+	-s:"${DOCS}/NewspaperArticles.xml" \
+	-xsl:"${DOCS}/GermanArticles.xsl" \
+	-o:"${DOCS}/GermanArticles.html"
+
+echo "Done."
