@@ -74,8 +74,7 @@ jobs:
 
       - name: Validate XML and build pages
         run: |
-          export SAXON_CLASSPATH="$HOME/saxon/Saxon-HE.jar:$HOME/saxon/xmlresolver.jar"
-          src/build_newspaper_pages.sh "$GITHUB_WORKSPACE"
+          src/build_newspaper_pages.sh
 
       - name: Upload built pages
         uses: actions/upload-artifact@v4
