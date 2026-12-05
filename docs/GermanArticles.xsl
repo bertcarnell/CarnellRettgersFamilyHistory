@@ -23,7 +23,7 @@
                 <meta name="copyright" content="2018 Robert Carnell"/>
 
                 <link rel="preconnect" href="https://fonts.googleapis.com">
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
                 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 
                 <!-- Bicentennial Logo:  https://en.wikipedia.org/wiki/United_States_Bicentennial -->
