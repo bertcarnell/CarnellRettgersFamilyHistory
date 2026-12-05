@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Copyright 2018 Robert Carnell -->
+<!-- Copyright 2026 Robert Carnell -->
 <!--
   Builds the complete static page docs/GermanArticles.html from
   docs/NewspaperArticles.xml (only articles that have a Translation).
@@ -22,7 +22,9 @@
                 <meta name="robots" content="noindex"/> <!-- Prevent page from being indexed -->
                 <meta name="copyright" content="2018 Robert Carnell"/>
 
-                <script src="//use.edgefonts.net/unifrakturmaguntia:n4:all.js"></script>
+                <link rel="preconnect" href="https://fonts.googleapis.com">
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 
                 <!-- Bicentennial Logo:  https://en.wikipedia.org/wiki/United_States_Bicentennial -->
                 <link rel="stylesheet" type="text/css" href="stylesheets/CarnellRettgersFamily.css"/>
