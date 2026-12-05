@@ -1,0 +1,98 @@
+name: BuildNewspaperPages
+
+# Validates docs/NewspaperArticles.xml against docs/NewspaperArticles.xsd and
+# builds the static pages docs/NewspaperArticles.html and docs/GermanArticles.html
+# from the XSL stylesheets with Saxon-HE.  On master the regenerated pages are
+# committed back so GitHub Pages (served from /docs) picks them up.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master ]
+    paths:
+      - 'docs/NewspaperArticles.xml'
+      - 'docs/NewspaperArticles.xsd'
+      - 'docs/NewspaperArticles.xsl'
+      - 'docs/GermanArticles.xsl'
+      - 'src/build_newspaper_pages.sh'
+      - '.github/workflows/build-newspaper-pages.yml'
+  pull_request:
+    branches: [ master ]
+    paths:
+      - 'docs/NewspaperArticles.xml'
+      - 'docs/NewspaperArticles.xsd'
+      - 'docs/NewspaperArticles.xsl'
+      - 'docs/GermanArticles.xsl'
+      - 'src/build_newspaper_pages.sh'
+      - '.github/workflows/build-newspaper-pages.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: newspaper-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SAXON_VERSION: '12.5'
+  XMLRESOLVER_VERSION: '5.2.2'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install xmllint
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxml2-utils
+
+      - name: Cache Saxon
+        id: cache-saxon
+        uses: actions/cache@v4
+        with:
+          path: ~/saxon
+          key: saxon-he-${{ env.SAXON_VERSION }}-xmlresolver-${{ env.XMLRESOLVER_VERSION }}
+
+      - name: Download Saxon-HE
+        if: steps.cache-saxon.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/saxon
+          curl -fsSL -o ~/saxon/Saxon-HE.jar \
+            "https://repo1.maven.org/maven2/net/sf/saxon/Saxon-HE/${SAXON_VERSION}/Saxon-HE-${SAXON_VERSION}.jar"
+          curl -fsSL -o ~/saxon/xmlresolver.jar \
+            "https://repo1.maven.org/maven2/org/xmlresolver/xmlresolver/${XMLRESOLVER_VERSION}/xmlresolver-${XMLRESOLVER_VERSION}.jar"
+
+      - name: Validate XML and build pages
+        run: |
+          src/build_newspaper_pages.sh
+
+      - name: Upload built pages
+        uses: actions/upload-artifact@v4
+        with:
+          name: newspaper-pages
+          path: |
+            docs/NewspaperArticles.html
+            docs/GermanArticles.html
+
+      - name: Commit regenerated pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        run: |
+          git add docs/NewspaperArticles.html docs/GermanArticles.html
+          if git diff --cached --quiet; then
+            echo "Pages are up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild newspaper article pages [skip ci]"
+          git push

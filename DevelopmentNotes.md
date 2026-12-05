@@ -177,3 +177,29 @@ git fetch upstream
 git checkout -b maintenance/gramps50 upstream/maintenance/gramps50
 git push -u origin maintenance/gramps50
 ```
+
+# Newspaper Article Pages
+
+`docs/NewspaperArticles.html` and `docs/GermanArticles.html` are **generated** static
+pages.  Browsers no longer reliably support client-side XSLT, so the XSL is now
+applied at build time instead of in the browser.
+
+- Data: `docs/NewspaperArticles.xml`, validated by `docs/NewspaperArticles.xsd`
+- Page templates: `docs/NewspaperArticles.xsl` and `docs/GermanArticles.xsl`
+  (each produces the complete HTML page)
+- Build: `src/build_newspaper_pages.sh` validates the XML with `xmllint` and runs
+  the stylesheets with [Saxon-HE](https://www.saxonica.com/)
+- CI: `.github/workflows/build-newspaper-pages.yml` runs on pull requests and on
+  pushes to `master` that touch these files.  On `master` it commits the rebuilt
+  HTML back to the branch so GitHub Pages serves it.  An invalid XML file fails
+  the build.
+
+To build locally:
+
+```
+sudo apt-get install -y libxml2-utils default-jre
+mkdir -p ~/saxon
+curl -fsSL -o ~/saxon/Saxon-HE.jar https://repo1.maven.org/maven2/net/sf/saxon/Saxon-HE/12.5/Saxon-HE-12.5.jar
+curl -fsSL -o ~/saxon/xmlresolver.jar https://repo1.maven.org/maven2/org/xmlresolver/xmlresolver/5.2.2/xmlresolver-5.2.2.jar
+SAXON_CLASSPATH=~/saxon/Saxon-HE.jar:~/saxon/xmlresolver.jar src/build_newspaper_pages.sh
+```
